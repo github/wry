@@ -674,10 +674,6 @@ impl InnerWebView {
 
           let parent_view = WryWebViewParent::new(mtm);
 
-          if let Some(position) = pl_attrs.traffic_light_inset {
-            parent_view.set_traffic_light_inset(&ns_window, position);
-          }
-
           parent_view.setAutoresizingMask(
             NSAutoresizingMaskOptions::ViewHeightSizable
               | NSAutoresizingMaskOptions::ViewWidthSizable,
@@ -687,6 +683,9 @@ impl InnerWebView {
           // Tell the webview receive keyboard events in the window.
           // See https://github.com/tauri-apps/wry/issues/739
           ns_window.setContentView(Some(&parent_view));
+          if let Some(position) = pl_attrs.traffic_light_inset {
+            parent_view.set_traffic_light_inset(position);
+          }
           ns_window.makeFirstResponder(Some(&webview));
 
           w.parent_view = Some(parent_view);
@@ -1301,7 +1300,7 @@ impl InnerWebView {
   #[cfg(target_os = "macos")]
   pub(crate) fn set_traffic_light_inset(&self, position: dpi::Position) -> crate::Result<()> {
     if let Some(parent_view) = &self.parent_view {
-      parent_view.set_traffic_light_inset(&self.webview.window().unwrap(), position);
+      parent_view.set_traffic_light_inset(position);
     }
 
     Ok(())
@@ -1417,6 +1416,11 @@ pub fn platform_webview_version() -> Result<String> {
 
 impl Drop for InnerWebView {
   fn drop(&mut self) {
+    #[cfg(target_os = "macos")]
+    if let Some(parent_view) = &self.parent_view {
+      parent_view.clear_traffic_light_inset();
+    }
+
     WEBVIEW_STATE.write().unwrap().remove(&self.id);
 
     // We need to drop handler closures here

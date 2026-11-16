@@ -155,6 +155,7 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = [
   "NSValue",
   "NSRange",
   "NSRunLoop",
+  "NSNotification",
 ] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
@@ -221,6 +222,10 @@ libloading = "0.8.9"
 sha2 = "0.10"
 base64 = "0.22"
 dom_query = { version = "0.28.0", default-features = false }
+
+[[test]]
+name = "macos_traffic_lights"
+harness = false
 
 [lints.rust.unexpected_cfgs]
 level = "warn"
