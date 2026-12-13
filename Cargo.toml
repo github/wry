@@ -92,6 +92,7 @@ features = [
 url = "2.5"
 dirs = "7"
 block2 = "0.6"
+dispatch2 = "0.3"
 objc2 = { version = "0.6.4", features = [
   "exception",
   # because `NSUUID::from_bytes` needs it,
@@ -154,6 +155,9 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = [
   "NSValue",
   "NSRange",
   "NSRunLoop",
+  "NSURLResponse",
+  "NSError",
+  "NSURLError",
 ] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
